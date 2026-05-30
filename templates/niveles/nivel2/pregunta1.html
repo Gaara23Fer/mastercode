@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Nivel 2 - Pregunta 1</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg,#0f172a,#1e293b); color: white; min-height: 100vh; }
+    .btn-opcion {
+      background: #1e3a5f; border: 2px solid #334155; color: white;
+      padding: 14px 20px; border-radius: 12px; font-size: 1rem;
+      transition: all 0.25s; text-decoration: none; display: block; text-align: left;
+      cursor: pointer;
+    }
+    .btn-opcion:hover { background: #2d4a7a; border-color: #8b5cf6; color: white; transform: translateX(6px); }
+    .btn-opcion:active { transform: scale(0.97); }
+    .card-pregunta { background: #1e293b; border-radius: 20px; border: 1px solid #334155; }
+    .badge-nivel { background: #8b5cf6; border-radius: 20px; padding: 5px 14px; font-size: 0.8rem; }
+    .barra-progreso { height: 6px; background: #334155; border-radius: 3px; }
+    .barra-fill { height: 6px; background: linear-gradient(90deg,#8b5cf6,#38bdf8); border-radius: 3px; width: 33%; transition: width 0.6s; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <span class="navbar-brand fw-bold">🚀 CodeMaster</span>
+    <a href="/dashboard" class="btn btn-outline-light btn-sm">← Mi Panel</a>
+  </div>
+</nav>
+
+<div class="container mt-4" style="max-width:640px">
+
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <span class="badge-nivel">⚡ Nivel 2 — JavaScript</span>
+    <span class="text-muted small">Pregunta 1 de 3</span>
+  </div>
+  <div class="barra-progreso mb-4"><div class="barra-fill"></div></div>
+
+  <p class="text-end text-warning small mb-2">⚡ XP acumulado: <strong id="xp-actual">{{ puntos }}</strong></p>
+
+  <div class="card-pregunta p-4 mb-4">
+    <p class="text-muted small mb-1">❓ Pregunta 1</p>
+    <h4 class="mb-4">¿Cómo se declara una variable en JavaScript moderno?</h4>
+
+    <div class="d-grid gap-3">
+      <a href="/niveles/2/correcto?next=/niveles/2/pregunta/2" class="btn-opcion">🔷 let x = 5</a>
+      <a href="/niveles/2/incorrecto?retry=/niveles/2/pregunta/1&pista=JavaScript no usa la palabra 'variable'. Piensa en palabras clave como let, var o const." class="btn-opcion">🔷 variable x = 5</a>
+      <a href="/niveles/2/incorrecto?retry=/niveles/2/pregunta/1&pista=int es de lenguajes como C o Java. JavaScript es de tipado dinámico." class="btn-opcion">🔷 int x = 5</a>
+      <a href="/niveles/2/incorrecto?retry=/niveles/2/pregunta/1&pista=Esa sintaxis pertenece a Go o Pascal. En JS se usa let, const o var." class="btn-opcion">🔷 x := 5</a>
+    </div>
+  </div>
+
+  <p class="text-center text-muted small">💡 Selecciona la opción correcta para continuar</p>
+</div>
+
+<script>
+
+// Shuffle options on load to vary position
+const grid = document.querySelector('.d-grid');
+const btns = [...grid.children];
+for (let i = btns.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  grid.appendChild(btns[j]);
+  btns.splice(j, 1, btns[i]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+<nav class="navbar navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <span class="navbar-brand">🚀 CodeMaster</span>
+    <div class="d-flex gap-2 align-items-center">
+      <span class="text-white">👤 {{ user.nombre }}</span>
+      <a href="/logout" class="btn btn-outline-light btn-sm">Salir</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container text-center mt-5">
+  <h1 class="titulo mb-2">🎮 Selecciona un Nivel</h1>
+  <p class="text-light mb-5">Completa todas las preguntas de cada nivel para desbloquear el siguiente</p>
+
+  <div class="row justify-content-center g-4">
+
+    <!-- Nivel 1 siempre disponible -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 {% if 1 in completados %}border border-success{% endif %}">
+        <h2>🥉 Nivel 1</h2>
+        <p class="text-muted">Fundamentos Web</p>
+        {% if 1 in completados %}
+          <p class="text-success small">✔ 30 XP obtenidos</p>
+          <a href="/niveles/1/pregunta/1" class="btn btn-outline-success mt-2">✅ Repetir</a>
+        {% else %}
+          <a href="/niveles/1/pregunta/1" class="btn btn-custom mt-2">▶ Jugar</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Nivel 2 -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 {% if 2 in completados %}border border-success{% endif %} {% if 1 not in completados %}opacity-50{% endif %}">
+        <h2>🥈 Nivel 2</h2>
+        <p class="text-muted">JavaScript</p>
+        {% if 1 not in completados %}
+          <p class="text-warning small">🔒 Completa el Nivel 1</p>
+          <button class="btn btn-secondary mt-2" disabled>🔒 Bloqueado</button>
+        {% elif 2 in completados %}
+          <p class="text-success small">✔ 30 XP obtenidos</p>
+          <a href="/niveles/2/pregunta/1" class="btn btn-outline-success mt-2">✅ Repetir</a>
+        {% else %}
+          <a href="/niveles/2/pregunta/1" class="btn btn-custom mt-2">▶ Jugar</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Nivel 3 -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 {% if 3 in completados %}border border-success{% endif %} {% if 2 not in completados %}opacity-50{% endif %}">
+        <h2>🥇 Nivel 3</h2>
+        <p class="text-muted">SQL</p>
+        {% if 2 not in completados %}
+          <p class="text-warning small">🔒 Completa el Nivel 2</p>
+          <button class="btn btn-secondary mt-2" disabled>🔒 Bloqueado</button>
+        {% elif 3 in completados %}
+          <p class="text-success small">✔ 30 XP obtenidos</p>
+          <a href="/niveles/3/pregunta/1" class="btn btn-outline-success mt-2">✅ Repetir</a>
+        {% else %}
+          <a href="/niveles/3/pregunta/1" class="btn btn-custom mt-2">▶ Jugar</a>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt-4">
+    <p class="text-light small">⚡ XP Total: <strong class="text-warning">{{ puntos }}</strong></p>
+  </div>
+
+  <div class="mt-3">
+    <a href="/dashboard" class="btn btn-outline-light">← Volver al Dashboard</a>
+  </div>
+</div>
+
+{% endblock %}

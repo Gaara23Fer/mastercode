@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Respuesta incorrecta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: linear-gradient(135deg,#0f172a,#1e293b); color: white; min-height: 100vh; }
+    .card-resultado { background: #1e293b; border-radius: 20px; border: 2px solid #ef4444; }
+    .pista-box { background: #1c2a1a; border: 1px solid #4ade80; border-radius: 12px; padding: 16px; }
+    .countdown { font-size: 2.5rem; font-weight: bold; color: #f87171; animation: pulso 1s infinite; }
+    @keyframes pulso { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)} }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <span class="navbar-brand fw-bold">🚀 CodeMaster</span>
+    <a href="/dashboard" class="btn btn-outline-light btn-sm">← Mi Panel</a>
+  </div>
+</nav>
+
+<div class="container mt-5" style="max-width:580px">
+  <div class="card-resultado p-5 text-center shake">
+
+    <div style="font-size:4rem" class="mb-3">❌</div>
+    <h2 class="text-danger mb-1">¡Respuesta incorrecta!</h2>
+    <p class="text-muted mb-4">No te rindas, revisa la pista y vuelve a intentarlo.</p>
+
+    <div class="pista-box mb-4 text-start">
+      <p class="text-success fw-bold mb-1">💡 Pista para ayudarte:</p>
+      <p id="pista" class="mb-0 text-light"></p>
+    </div>
+
+    <p class="text-muted small mb-1">Revisa la pista... volviendo en</p>
+    <div class="countdown" id="cuenta">3</div>
+
+    <div class="mt-4">
+      <a href="#" id="btn-reintentar" class="btn btn-warning">↩ Reintentar ahora</a>
+      <a href="/dashboard" class="btn btn-outline-light ms-2">🏠 Mi Panel</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const retry  = params.get("retry") || "/niveles/3/pregunta/1";
+const pista  = params.get("pista") || "Revisa el tema del nivel y piénsalo bien.";
+
+document.getElementById("pista").textContent = pista;
+document.getElementById("btn-reintentar").href = retry;
+
+let t = 15;
+const cuentaEl = document.getElementById("cuenta");
+const iv = setInterval(() => {
+  t--;
+  cuentaEl.textContent = t;
+  if (t <= 0) { clearInterval(iv); window.location.href = retry; }
+}, 1000);
+</script>
+</body>
+</html>

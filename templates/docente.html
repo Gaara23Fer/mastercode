@@ -1,0 +1,94 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+<nav class="navbar navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <span class="navbar-brand fw-bold">🚀 CodeMaster</span>
+    <div class="d-flex gap-2 align-items-center">
+      <span class="text-white small">🧑‍🏫 {{ user.nombre }}</span>
+      <a href="/logout" class="btn btn-outline-light btn-sm">Salir</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5 pb-5">
+  <h1 class="titulo text-center mb-2">🧑‍🏫 Panel del Docente</h1>
+  <p class="text-center text-secondary mb-4">Seguimiento de puntajes de estudiantes</p>
+
+  <div class="d-flex gap-3 justify-content-center mb-4">
+    <a href="/ranking" class="btn btn-custom">🏆 Ver Ranking Público</a>
+    <button class="btn btn-danger" onclick="limpiarRanking()">🗑 Reiniciar Ranking</button>
+  </div>
+
+  <!-- Resumen rápido -->
+  <div class="row g-3 mb-4 text-center">
+    <div class="col-md-4">
+      <div class="card-custom p-3">
+        <h4 class="titulo">{{ data | length }}</h4>
+        <small class="text-muted">Registros totales</small>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-custom p-3">
+        <h4 class="titulo">
+          {% if data %}{{ data[0].puntos }}{% else %}0{% endif %} XP
+        </h4>
+        <small class="text-muted">Puntaje más alto</small>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-custom p-3">
+        <h4 class="titulo">
+          {% if data %}
+            {{ (data | sum(attribute='puntos') / data | length) | round(1) }}
+          {% else %}0{% endif %} XP
+        </h4>
+        <small class="text-muted">Promedio XP</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-custom p-4">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr class="text-center">
+          <th>#</th>
+          <th class="text-start">👤 Estudiante</th>
+          <th>⚡ Puntaje</th>
+          <th>🎮 Nivel máx.</th>
+          <th>📅 Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr class="text-center">
+          <td>{{ loop.index }}</td>
+          <td class="text-start fw-semibold">{{ row.nombre }}</td>
+          <td><span class="badge fs-6" style="background:#8b5cf6">{{ row.puntos }} XP</span></td>
+          <td>Nivel {{ row.nivel_max }}</td>
+          <td class="text-muted small">{{ row.fecha if row.fecha else '-' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center text-muted py-4">
+            Sin registros aún. Los estudiantes deben completar un nivel para aparecer aquí.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+function limpiarRanking() {
+  if (confirm("¿Seguro que deseas reiniciar el ranking?\nEsta acción no se puede deshacer.")) {
+    fetch("/limpiar_ranking", { method: "POST" })
+      .then(res => res.json())
+      .then(() => { alert("✅ Ranking reiniciado."); location.reload(); });
+  }
+}
+</script>
+
+{% endblock %}

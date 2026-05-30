@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+<nav class="navbar navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <span class="navbar-brand">🚀 CodeMaster</span>
+    <div class="d-flex gap-2 align-items-center">
+      <span class="text-white">👤 {{ user.nombre }}</span>
+      <a href="/logout" class="btn btn-outline-light">Salir</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-5">
+  <h1 class="titulo">👋 Bienvenido {{ user.nombre }}</h1>
+  <p class="lead">Tu aventura de programación comienza ahora.</p>
+
+  <div class="row mt-5 g-4">
+
+    <div class="col-md-4">
+      <div class="card-custom p-4 text-center">
+        <h2>⚡ XP</h2>
+        <h1 class="text-warning">{{ puntos }}</h1>
+        <small class="text-muted">puntos acumulados</small>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card-custom p-4 text-center">
+        <h2>🎮 Niveles</h2>
+        <a href="/niveles" class="btn btn-custom mt-3">Entrar</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card-custom p-4 text-center">
+        <h2>🏆 Ranking</h2>
+        <a href="/ranking" class="btn btn-custom mt-3">Ver Ranking</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

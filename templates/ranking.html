@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+<nav class="navbar navbar-dark bg-dark shadow">
+  <div class="container-fluid">
+    <span class="navbar-brand fw-bold">🚀 CodeMaster</span>
+    <a href="/dashboard" class="btn btn-outline-light btn-sm">← Volver a mi Panel</a>
+  </div>
+</nav>
+
+<div class="container mt-5 pb-5">
+  <h1 class="titulo text-center mb-2">🏆 Ranking Global</h1>
+  <p class="text-center text-secondary mb-5">Los mejores estudiantes de CodeMaster</p>
+
+  <div class="card-custom p-4">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr class="text-center">
+          <th style="width:60px">#</th>
+          <th class="text-start">👤 Estudiante</th>
+          <th>⚡ XP</th>
+          <th>🎮 Nivel máx.</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr class="text-center {% if loop.index == 1 %}table-warning{% elif loop.index == 2 %}table-secondary{% elif loop.index == 3 %}table-danger{% endif %}">
+          <td class="fw-bold fs-5">
+            {% if loop.index == 1 %}🥇
+            {% elif loop.index == 2 %}🥈
+            {% elif loop.index == 3 %}🥉
+            {% else %}{{ loop.index }}
+            {% endif %}
+          </td>
+          <td class="text-start fw-semibold">{{ row.nombre }}</td>
+          <td><span class="badge bg-purple fs-6" style="background:#8b5cf6">{{ row.puntos }} XP</span></td>
+          <td>Nivel {{ row.nivel_max }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center text-muted py-4">
+            😴 Aún no hay puntajes registrados. ¡Sé el primero!
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+
+{% block contenido %}
+
+<div class="container">
+  <div class="row justify-content-center align-items-center vh-100">
+    <div class="col-md-5">
+      <div class="card-custom p-5">
+
+        <h1 class="text-center titulo mb-4">📝 Crear Cuenta</h1>
+
+        {% if error %}
+        <div class="alert alert-danger text-center">{{ error }}</div>
+        {% endif %}
+
+        <form action="/registro" method="POST">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Correo</label>
+            <input type="email" name="correo" class="form-control" required>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Contraseña</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+
+          <button type="submit" class="btn btn-custom w-100">
+            Crear Cuenta
+          </button>
+
+          <div class="text-center mt-3">
+            <p class="mb-0 text-light">
+              ¿Ya tienes cuenta?
+              <a href="/login" class="text-info">Iniciar sesión</a>
+            </p>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
